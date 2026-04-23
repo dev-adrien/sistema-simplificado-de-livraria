@@ -5,7 +5,19 @@ public class LivroSuspense extends Livro {
 
     public LivroSuspense(String titulo, double precoBase, int nivelClimax) {
         super(titulo, precoBase);
-        this.nivelClimax = nivelClimax;
+        setNivelClimax(nivelClimax);
+    }
+
+    public int getNivelClimax() {
+        return nivelClimax;
+    }
+
+    public void setNivelClimax(int nivelClimax) {
+        if (nivelClimax < 0) {
+            this.nivelClimax = 0;
+        } else {
+            this.nivelClimax = nivelClimax;
+        }
     }
 
     @Override
@@ -13,4 +25,3 @@ public class LivroSuspense extends Livro {
         return super.exibirDetalhes() + "Nível de Clímax: " + nivelClimax + "\n";
     }
 }
-

@@ -5,6 +5,14 @@ public class LivroAventura extends Livro {
 
     public LivroAventura(String titulo, double precoBase, boolean temMapaIlustrado) {
         super(titulo, precoBase);
+        setTemMapaIlustrado(temMapaIlustrado);
+    }
+
+    public boolean isTemMapaIlustrado() {
+        return temMapaIlustrado;
+    }
+
+    public void setTemMapaIlustrado(boolean temMapaIlustrado) {
         this.temMapaIlustrado = temMapaIlustrado;
     }
 
@@ -19,4 +27,3 @@ public class LivroAventura extends Livro {
         return getPrecoBase() * 1.10;
     }
 }
-

@@ -5,7 +5,19 @@ public class LivroRomance extends Livro {
 
     public LivroRomance(String titulo, double precoBase, String subgenero) {
         super(titulo, precoBase);
-        this.subgenero = subgenero;
+        setSubgenero(subgenero);
+    }
+
+    public String getSubgenero() {
+        return subgenero;
+    }
+
+    public void setSubgenero(String subgenero) {
+        if (subgenero.isEmpty()) {
+            this.subgenero = "Não informado";
+        } else {
+            this.subgenero = subgenero;
+        }
     }
 
     @Override
@@ -18,4 +30,3 @@ public class LivroRomance extends Livro {
         return getPrecoBase() * 0.95;
     }
 }
-

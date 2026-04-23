@@ -5,7 +5,19 @@ public class LivroPoesia extends Livro {
 
     public LivroPoesia(String titulo, double precoBase, String tipoMetrica) {
         super(titulo, precoBase);
-        this.tipoMetrica = tipoMetrica;
+        setTipoMetrica(tipoMetrica);
+    }
+
+    public String getTipoMetrica() {
+        return tipoMetrica;
+    }
+
+    public void setTipoMetrica(String tipoMetrica) {
+        if (tipoMetrica.isEmpty()) {
+            this.tipoMetrica = "Não informado";
+        } else {
+            this.tipoMetrica = tipoMetrica;
+        }
     }
 
     @Override
@@ -13,4 +25,3 @@ public class LivroPoesia extends Livro {
         return super.exibirDetalhes() + "Tipo de Métrica: " + tipoMetrica + "\n";
     }
 }
-

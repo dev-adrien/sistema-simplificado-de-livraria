@@ -5,7 +5,19 @@ public class LivroHistoria extends Livro {
 
     public LivroHistoria(String titulo, double precoBase, String periodoHistorico) {
         super(titulo, precoBase);
-        this.periodoHistorico = periodoHistorico;
+        setPeriodoHistorico(periodoHistorico);
+    }
+
+    public String getPeriodoHistorico() {
+        return periodoHistorico;
+    }
+
+    public void setPeriodoHistorico(String periodoHistorico) {
+        if (periodoHistorico.isEmpty()) {
+            this.periodoHistorico = "Não informado";
+        } else {
+            this.periodoHistorico = periodoHistorico;
+        }
     }
 
     @Override
@@ -13,4 +25,3 @@ public class LivroHistoria extends Livro {
         return super.exibirDetalhes() + "Período Histórico: " + periodoHistorico + "\n";
     }
 }
-

@@ -5,7 +5,19 @@ public class LivroFantasia extends Livro {
 
     public LivroFantasia(String titulo, double precoBase, String mundoImaginario) {
         super(titulo, precoBase);
-        this.mundoImaginario = mundoImaginario;
+        setMundoImaginario(mundoImaginario);
+    }
+
+    public String getMundoImaginario() {
+        return mundoImaginario;
+    }
+
+    public void setMundoImaginario(String mundoImaginario) {
+        if (mundoImaginario.isEmpty()) {
+            this.mundoImaginario = "Não informado";
+        } else {
+            this.mundoImaginario = mundoImaginario;
+        }
     }
 
     @Override
@@ -13,4 +25,3 @@ public class LivroFantasia extends Livro {
         return super.exibirDetalhes() + "Mundo Imaginário: " + mundoImaginario + "\n";
     }
 }
-

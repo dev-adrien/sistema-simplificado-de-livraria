@@ -5,7 +5,19 @@ public class LivroTI extends Livro {
 
     public LivroTI(String titulo, double precoBase, String linguagemPrincipal) {
         super(titulo, precoBase);
-        this.linguagemPrincipal = linguagemPrincipal;
+        setLinguagemPrincipal(linguagemPrincipal);
+    }
+
+    public String getLinguagemPrincipal() {
+        return linguagemPrincipal;
+    }
+
+    public void setLinguagemPrincipal(String linguagemPrincipal) {
+        if (linguagemPrincipal.isEmpty()) {
+            this.linguagemPrincipal = "Não informado";
+        } else {
+            this.linguagemPrincipal = linguagemPrincipal;
+        }
     }
 
     @Override
@@ -18,4 +30,3 @@ public class LivroTI extends Livro {
         return getPrecoBase() * 0.85;
     }
 }
-
