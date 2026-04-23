@@ -3,8 +3,8 @@ package com.livraria;
 public class LivroAventura extends Livro {
     private boolean temMapaIlustrado;
 
-    public LivroAventura(String titulo, String autor, boolean temMapaIlustrado) {
-        super(titulo, autor);
+    public LivroAventura(String titulo, double precoBase, boolean temMapaIlustrado) {
+        super(titulo, precoBase);
         this.temMapaIlustrado = temMapaIlustrado;
     }
 

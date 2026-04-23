@@ -3,8 +3,8 @@ package com.livraria;
 public class LivroHistoria extends Livro {
     private String periodoHistorico;
 
-    public LivroHistoria(String titulo, String autor, String periodoHistorico) {
-        super(titulo, autor);
+    public LivroHistoria(String titulo, double precoBase, String periodoHistorico) {
+        super(titulo, precoBase);
         this.periodoHistorico = periodoHistorico;
     }
 

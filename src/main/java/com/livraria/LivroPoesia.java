@@ -3,8 +3,8 @@ package com.livraria;
 public class LivroPoesia extends Livro {
     private String tipoMetrica;
 
-    public LivroPoesia(String titulo, String autor, String tipoMetrica) {
-        super(titulo, autor);
+    public LivroPoesia(String titulo, double precoBase, String tipoMetrica) {
+        super(titulo, precoBase);
         this.tipoMetrica = tipoMetrica;
     }
 

@@ -3,8 +3,8 @@ package com.livraria;
 public class LivroRomance extends Livro {
     private String subgenero;
 
-    public LivroRomance(String titulo, String autor, String subgenero) {
-        super(titulo, autor);
+    public LivroRomance(String titulo, double precoBase, String subgenero) {
+        super(titulo, precoBase);
         this.subgenero = subgenero;
     }
 

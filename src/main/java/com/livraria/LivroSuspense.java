@@ -3,8 +3,8 @@ package com.livraria;
 public class LivroSuspense extends Livro {
     private int nivelClimax;
 
-    public LivroSuspense(String titulo, String autor, int nivelClimax) {
-        super(titulo, autor);
+    public LivroSuspense(String titulo, double precoBase, int nivelClimax) {
+        super(titulo, precoBase);
         this.nivelClimax = nivelClimax;
     }
 

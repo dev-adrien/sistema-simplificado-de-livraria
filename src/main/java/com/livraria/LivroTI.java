@@ -3,8 +3,8 @@ package com.livraria;
 public class LivroTI extends Livro {
     private String linguagemPrincipal;
 
-    public LivroTI(String titulo, String autor, String linguagemPrincipal) {
-        super(titulo, autor);
+    public LivroTI(String titulo, double precoBase, String linguagemPrincipal) {
+        super(titulo, precoBase);
         this.linguagemPrincipal = linguagemPrincipal;
     }
 
