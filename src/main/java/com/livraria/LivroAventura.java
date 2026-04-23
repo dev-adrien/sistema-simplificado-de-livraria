@@ -3,8 +3,15 @@ package com.livraria;
 public class LivroAventura extends Livro {
     private boolean temMapaIlustrado;
 
-    public LivroAventura(String titulo, String autor) {
+    public LivroAventura(String titulo, String autor, boolean temMapaIlustrado) {
         super(titulo, autor);
+        this.temMapaIlustrado = temMapaIlustrado;
+    }
+
+    @Override
+    public String exibirDetalhes() {
+        return super.exibirDetalhes() + "Tem mapa ilustrado: " + (temMapaIlustrado ? "Sim" : "Não") + "\n";
+        // operador ternário para mostrar se tem mapa ilustrado
     }
 }
 
