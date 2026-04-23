@@ -6,16 +6,19 @@ public class Livro {
     private String anoPublicacao;
     private double precoBase;
 
-    public Livro(String titulo, String autor) {
+    public Livro(String titulo, double precoBase) {
         this.titulo = titulo;
-        this.autor = autor;
+        setPrecoBase(precoBase);
     }
 
     public String getTitulo() {
         return titulo;
     }
 
-    public void setTitulo(String titulo) {
+    public  void setTitulo(String titulo) {
+        if (titulo.isEmpty()) {
+            throw new IllegalArgumentException("O título do livro não pode ser vazio.");
+        }
         this.titulo = titulo;
     }
 
@@ -24,7 +27,11 @@ public class Livro {
     }
 
     public void setAutor(String autor) {
-        this.autor = autor;
+        if (autor.isEmpty()) {
+            this.autor = "Não informado";
+        } else {
+            this.autor = autor;
+        }
     }
 
     public String getAnoPublicacao() {
@@ -32,7 +39,11 @@ public class Livro {
     }
 
     public void setAnoPublicacao(String anoPublicacao) {
-        this.anoPublicacao = anoPublicacao;
+        if (anoPublicacao.isEmpty()) {
+            this.anoPublicacao = "Não informado";
+        } else {
+            this.anoPublicacao = anoPublicacao;
+        }
     }
 
     public double getPrecoBase() {
@@ -40,6 +51,10 @@ public class Livro {
     }
 
     public void setPrecoBase(double precoBase) {
+        if (precoBase < 0 || Double.isNaN(precoBase)) {
+            this.precoBase = 0.0;
+            throw new IllegalArgumentException("O preço base deve ser um número positivo.");
+        }
         this.precoBase = precoBase;
     }
 
