@@ -12,5 +12,10 @@ public class LivroRomance extends Livro {
     public String exibirDetalhes() {
         return super.exibirDetalhes() + "Subgênero: " + subgenero + "\n";
     }
+
+    @Override
+    public double calcularPrecoVenda() {
+        return getPrecoBase() * 0.95;
+    }
 }
 

@@ -12,5 +12,10 @@ public class LivroTI extends Livro {
     public String exibirDetalhes() {
         return super.exibirDetalhes() + "Linguagem Principal: " + linguagemPrincipal + "\n";
     }
+
+    @Override
+    public double calcularPrecoVenda() {
+        return getPrecoBase() * 0.85;
+    }
 }
 

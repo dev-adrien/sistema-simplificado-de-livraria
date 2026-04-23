@@ -13,5 +13,10 @@ public class LivroAventura extends Livro {
         return super.exibirDetalhes() + "Tem mapa ilustrado: " + (temMapaIlustrado ? "Sim" : "Não") + "\n";
         // operador ternário para mostrar se tem mapa ilustrado
     }
+
+    @Override
+    public double calcularPrecoVenda() {
+        return getPrecoBase() * 1.10;
+    }
 }
 

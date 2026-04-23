@@ -49,4 +49,8 @@ public class Livro {
                "Ano de Publicação: " + anoPublicacao + "\n" +
                "Preço Base: R$ " + precoBase + "\n";
     }
+
+    public double calcularPrecoVenda() {
+        return precoBase;
+    }
 }
