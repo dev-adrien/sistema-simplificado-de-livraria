@@ -1,5 +1,6 @@
 package com.livraria;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CarrinhoCompras {
@@ -8,6 +9,7 @@ public class CarrinhoCompras {
 
     public CarrinhoCompras(Cliente cliente) {
         this.cliente = cliente;
+        this.livros = new ArrayList<>();
     }
 
     public Cliente getCliente() {
@@ -22,8 +24,12 @@ public class CarrinhoCompras {
         this.livros = livros;
     }
 
-    public void adicionarItem(Livro livro) {
+    public void adicionarLivro(Livro livro) {
         this.livros.add(livro);
+    }
+
+    public void adicionarLivro(List<Livro> novosLivros) {
+        this.livros.addAll(novosLivros);
     }
 
     public double calcularTotal() {
