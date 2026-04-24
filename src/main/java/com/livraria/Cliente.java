@@ -1,0 +1,39 @@
+package com.livraria;
+
+public class Cliente {
+    private final String nome;
+    private String email;
+    private double saldoCarteira;
+
+    public Cliente(String nome, String email) {
+        this.nome = nome;
+        this.email = email;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        if (!email.contains("@") && !email.contains(".")) {
+            throw new IllegalArgumentException("O email deve ser válido e conter '@'.");
+        }
+        this.email = email;
+    }
+
+    public double getSaldoCarteira() {
+        return saldoCarteira;
+    }
+
+    public void setSaldoCarteira(double saldoCarteira) {
+        if (saldoCarteira < 0 || Double.isNaN(saldoCarteira)) {
+            this.saldoCarteira = 0.0;
+            throw new IllegalArgumentException("O saldo da carteira deve ser um número positivo.");
+        }
+        this.saldoCarteira = saldoCarteira;
+    }
+}
