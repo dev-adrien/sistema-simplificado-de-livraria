@@ -44,11 +44,19 @@ public class CarrinhoCompras {
         double totalCompra = calcularTotal();
 
         if (cliente.getSaldoCarteira() < totalCompra) {
-            throw new IllegalStateException("Saldo insuficiente para finalizar a compra.");
+            throw new IllegalStateException("\n" +
+                    "\n-------------------------------------------" +
+                    "\nSaldo insuficiente para finalizar a compra." +
+                    "\n-------------------------------------------"
+            );
         }
 
         cliente.debitarSaldo(totalCompra);
-        System.out.println("Compra finalizada com sucesso!\nSaldo: R$ " + cliente.getSaldoCarteira());
+        System.out.println("\n" +
+                "\n-------------------------------------------" +
+                "\n      Compra finalizada com sucesso!       " +
+                "\n-------------------------------------------" +
+                "\nSaldo: R$ " + cliente.getSaldoCarteira());
         livros.clear(); // o clear deixa a lista vazia
     }
 }
