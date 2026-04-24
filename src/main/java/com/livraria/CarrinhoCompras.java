@@ -21,4 +21,28 @@ public class CarrinhoCompras {
     public void setLivros(List<Livro> livros) {
         this.livros = livros;
     }
+
+    public void adicionarItem(Livro livro) {
+        this.livros.add(livro);
+    }
+
+    public double calcularTotal() {
+        double total = 0.0;
+        for (Livro livro : livros) {
+            total += livro.calcularPrecoVenda();
+        }
+        return total;
+    }
+
+    public void finalizarCompra() {
+        double totalCompra = calcularTotal();
+
+        if (cliente.getSaldoCarteira() < totalCompra) {
+            throw new IllegalStateException("Saldo insuficiente para finalizar a compra.");
+        }
+
+        cliente.debitarSaldo(totalCompra);
+        System.out.println("Compra finalizada com sucesso!\nSaldo: R$ " + cliente.getSaldoCarteira());
+        livros.clear(); // o clear deixa a lista vazia
+    }
 }

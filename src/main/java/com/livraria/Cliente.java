@@ -36,4 +36,8 @@ public class Cliente {
         }
         this.saldoCarteira = saldoCarteira;
     }
+
+    public void debitarSaldo(double valor) {
+        this.saldoCarteira -= valor;
+    }
 }
