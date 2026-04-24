@@ -1,7 +1,7 @@
 package com.livraria;
 
 public class Livro {
-    private String titulo;
+    private final String titulo;
     private String autor;
     private String anoPublicacao;
     private double precoBase;
@@ -13,13 +13,6 @@ public class Livro {
 
     public String getTitulo() {
         return titulo;
-    }
-
-    public  void setTitulo(String titulo) {
-        if (titulo.isEmpty()) {
-            throw new IllegalArgumentException("O título do livro não pode ser vazio.");
-        }
-        this.titulo = titulo;
     }
 
     public String getAutor() {
